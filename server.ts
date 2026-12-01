@@ -333,7 +333,6 @@ const SKIP_ZIP_REL_PATHS = new Set([
   '.env.local',
   'data/admin-auth.json',
   'data/inquiries.json',
-  'public/humasha-goods-wholesalers.zip',
 ]);
 
 function addDirectoryToZip(zip: JSZip, currentDir: string, baseDir: string) {
@@ -344,6 +343,7 @@ function addDirectoryToZip(zip: JSZip, currentDir: string, baseDir: string) {
     if (SKIP_ZIP_DIRS.has(entry.name)) continue;
     if (SKIP_ZIP_REL_PATHS.has(relPath)) continue;
     if (relPath.startsWith('public/assets/aistudio')) continue;
+    if (/^public\/humasha-goods-.*\.zip$/i.test(relPath)) continue;
     if (entry.name.startsWith('.env') && entry.name !== '.env.example') continue;
 
     if (entry.isDirectory()) {
@@ -548,7 +548,7 @@ async function startServer() {
       const zipBuffer = await buildProjectZipBuffer();
       res.setHeader('Content-Type', 'application/zip');
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-      res.setHeader('Content-Disposition', 'attachment; filename="humasha-goods-wholesalers-llc.zip"');
+      res.setHeader('Content-Disposition', 'attachment; filename="humasha-goods-cloudflare-ready-v4.zip"');
       res.setHeader('Content-Length', String(zipBuffer.length));
       res.send(zipBuffer);
     } catch (error) {
